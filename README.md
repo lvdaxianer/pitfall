@@ -15,8 +15,6 @@ references/
   unnecessary-interface-merge.md
   missing-batch-assembly.md
   detail-read-for-statistics.md
-  shared-ui-state.md
-  weak-boundary-verification.md
   long-transaction.md
 ```
 

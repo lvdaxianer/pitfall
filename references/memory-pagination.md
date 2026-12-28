@@ -47,4 +47,3 @@ Recent projects and recent activities on a dashboard are separate pages. Each qu
 ## Related pitfalls
 
 - `n-plus-one.md`
-- `weak-boundary-verification.md`

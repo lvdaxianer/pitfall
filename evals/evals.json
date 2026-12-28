@@ -16,13 +16,13 @@
     {
       "id": 2,
       "prompt": "一个编辑页面打开时同时返回卡片、完整正文、文件内容、统计数字和版本历史。用户通常只看卡片，只有点击编辑才需要正文。应该怎么拆？",
-      "expected_output": "识别不必要接口合并和详情提前加载，建议 card/list、stats、detail、history 分开，并说明独立 loading/error/retry。",
+      "expected_output": "识别不必要接口合并和详情提前加载，建议 card/list、stats、detail、history 分开，并说明各类资源的读取时机和生命周期。",
       "files": [],
       "expectations": [
         "匹配 unnecessary-interface-merge.md 和 eager-detail-loading.md",
         "建议正文和文件内容按显式打开懒加载",
         "建议统计和历史保持独立生命周期",
-        "说明一个资源失败不应阻塞其他资源"
+        "说明卡片、统计、详情和历史的读取边界应保持独立"
       ]
     },
     {

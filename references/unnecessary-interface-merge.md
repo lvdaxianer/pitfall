@@ -52,4 +52,3 @@ Dashboard stats, recent projects, and recent activities are three independent re
 
 - `eager-detail-loading.md`
 - `detail-read-for-statistics.md`
-- `shared-ui-state.md`

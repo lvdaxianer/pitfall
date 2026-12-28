@@ -55,5 +55,4 @@ When synchronizing a project or workspace with an external service, commit a `SY
 
 ## Related pitfalls
 
-- `shared-ui-state.md`
 - `detail-read-for-statistics.md`

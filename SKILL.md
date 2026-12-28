@@ -23,8 +23,6 @@ Read only the references that match the current problem. Use these references as
 | Several resources are forced into one oversized endpoint even though they have different lifecycles | `references/unnecessary-interface-merge.md` |
 | Resources cannot be split, but the implementation still queries one ID at a time | `references/missing-batch-assembly.md` |
 | A statistics/summary endpoint loads detail rows instead of using aggregate queries | `references/detail-read-for-statistics.md` |
-| One UI request owns unrelated loading/error/retry states or stale responses overwrite newer data | `references/shared-ui-state.md` |
-| A fix claims to improve querying without testing empty pages, large pages, scope, or query counts | `references/weak-boundary-verification.md` |
 | A transaction includes slow I/O, remote calls, file work, or a long loop and holds locks/connections too long | `references/long-transaction.md` |
 
 If no reference matches, create a new one rather than hiding the new pitfall in an existing reference. Use a short kebab-case English filename so references remain portable across systems; the body may be written in the user's language.

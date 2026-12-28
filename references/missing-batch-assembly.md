@@ -48,4 +48,3 @@ For scenario template cards, batch template-skill links, prompt metadata, versio
 
 - `n-plus-one.md`
 - `eager-detail-loading.md`
-- `weak-boundary-verification.md`

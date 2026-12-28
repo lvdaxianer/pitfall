@@ -39,5 +39,4 @@ A prompt marketplace card can return a bounded preview and version summary. The 
 ## Related pitfalls
 
 - `unnecessary-interface-merge.md`
-- `shared-ui-state.md`
 - `missing-batch-assembly.md`
