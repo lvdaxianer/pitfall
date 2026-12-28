@@ -1,0 +1,41 @@
+{
+  "skill_name": "pitfall-skill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "项目列表现在先查出所有项目，然后在循环里按项目查询工作区数量，最后再用 slice 取前 20 条。请指出问题并给出修复方案。",
+      "expected_output": "识别 N+1 和内存分页两个独立问题，分别路由到对应 references；方案包含数据库分页、当前页 ID 批量查询和内存 Map 组装。",
+      "files": [],
+      "expectations": [
+        "匹配 n-plus-one.md 和 memory-pagination.md",
+        "明确禁止在列表映射循环中做 I/O",
+        "提出数据库分页而不是全量加载后 slice",
+        "提出按当前页 ID 批量查询并内存组装"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "一个编辑页面打开时同时返回卡片、完整正文、文件内容、统计数字和版本历史。用户通常只看卡片，只有点击编辑才需要正文。应该怎么拆？",
+      "expected_output": "识别不必要接口合并和详情提前加载，建议 card/list、stats、detail、history 分开，并说明独立 loading/error/retry。",
+      "files": [],
+      "expectations": [
+        "匹配 unnecessary-interface-merge.md 和 eager-detail-loading.md",
+        "建议正文和文件内容按显式打开懒加载",
+        "建议统计和历史保持独立生命周期",
+        "说明一个资源失败不应阻塞其他资源"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "请把这次排查到的‘列表循环查询、内存分页、详情提前加载、统计读明细’沉淀成可复用的坑记录。每个坑要独立。",
+      "expected_output": "为每个问题保持独立 reference，包含现象、根因、错误方案、正确方案和验证方式，不把内容绑定到某种语言。",
+      "files": [],
+      "expectations": [
+        "按坑拆分为独立 reference",
+        "每个 reference 都包含统一记录结构",
+        "内容保持语言和框架无关",
+        "包含可执行的验证方式"
+      ]
+    }
+  ]
+}
