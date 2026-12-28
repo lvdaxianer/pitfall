@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #eef3f8; padding: 36px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+  #stage { width: 1060px; margin: 0 auto; background: #fff; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 18px 50px rgba(15, 35, 65, .12); border: 1px solid #dde6f0; }
+  .top { padding: 28px 36px 20px; background: linear-gradient(135deg, #f5f9ff 0%, #eef7ff 100%); border-bottom: 1px solid #e3edf7; }
+  .kicker { display: inline-block; background: #1f6feb; color: #fff; font-weight: 700; font-size: 20px; padding: 6px 16px; border-radius: 999px; }
+  h1 { margin-top: 14px; font-size: 34px; color: #14233b; }
+  .term { margin: 28px 36px; background: #0f172a; border-radius: 18px; overflow: hidden; border: 1px solid #1e293b; }
+  .bar { display: flex; align-items: center; gap: 10px; background: #1e293b; padding: 14px 20px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; }
+  .path { margin-left: 14px; color: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; }
+  pre { padding: 24px 28px; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 23px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #7dd3fc; }
+  .ok { color: #4ade80; font-weight: 700; }
+  .takeaway { margin: 0 36px 32px; background: #fff8db; border-left: 8px solid #f5b82e; color: #5c4300; padding: 18px 24px; border-radius: 12px; font-size: 25px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top">
+    <div class="kicker">实跑验证 · 真实终端输出</div>
+    <h1>坑 skill 不是嘴上说说：路由、模板和评测引用全量核对</h1>
+  </div>
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:#fb7185"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span><span class="path">lvdaxianer/pitfall — zsh</span></div>
+    <pre><span class="cmd">$ python3 artifacts/pitfall-skill/verify_refs.py</span>
+references on disk: 15
+routed in SKILL.md: <span class="ok">15</span>
+references missing required sections: <span class="ok">0</span>
+orphan references (not routed): <span class="ok">0</span>
+eval scenarios: 7, referenced ref files missing: <span class="ok">0</span></pre>
+  </div>
+  <div class="takeaway">这个脚本就在仓库里，clone 下来就能自己跑一遍复核</div>
+</div>
+</body>
+</html>
