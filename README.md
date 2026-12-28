@@ -17,6 +17,7 @@ references/
   detail-read-for-statistics.md
   shared-ui-state.md
   weak-boundary-verification.md
+  long-transaction.md
 ```
 
 Every reference records the symptom, root cause, wrong pattern, correct solution, boundary conditions, example, and verification approach.
