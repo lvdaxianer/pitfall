@@ -13,27 +13,54 @@ Treat every materially different pitfall as one independent reference. Do not pu
 
 Never call SQL, a repository, HTTP/RPC, or object storage from inside a `for`, `foreach`, `map`, or per-item mapper callback. Collect the IDs first, perform scoped batch reads, and aggregate/assemble the result in memory. Running many single-item calls concurrently is still not batch processing.
 
-## Routing
+## Routing and reference guide
 
-Read only the references that match the current problem. Use these references as the initial index:
+Read only the references that match the current problem. Each reference below solves one distinct failure mode; group them mentally, but keep their boundaries separate.
 
-| Signal in the problem | Reference |
-| --- | --- |
-| A loop performs one database/API/storage read per item | `references/n-plus-one.md` |
-| The system loads everything and then uses `slice`, `subList`, or equivalent in memory | `references/memory-pagination.md` |
-| A list/card endpoint returns full content, files, or configuration before the user opens detail | `references/eager-detail-loading.md` |
-| Several resources are forced into one oversized endpoint even though they have different lifecycles | `references/unnecessary-interface-merge.md` |
-| Resources cannot be split, but the implementation still queries one ID at a time | `references/missing-batch-assembly.md` |
-| A statistics/summary endpoint loads detail rows instead of using aggregate queries | `references/detail-read-for-statistics.md` |
-| A transaction includes slow I/O, remote calls, file work, or a long loop and holds locks/connections too long | `references/long-transaction.md` |
-| A retry, webhook, or duplicate request can create the same business effect twice | `references/idempotency-and-retries.md` |
-| An ID query or batch operation does not enforce tenant, owner, or authorization scope at the data boundary | `references/authorization-scope-leak.md` |
-| Callers depend on raw exception text or internal details because public errors are not stable | `references/unstable-error-contract.md` |
-| A file/import loop writes rows one at a time or accumulates an unbounded batch | `references/unbounded-batch-ingestion.md` |
-| A remote call has no bounded timeout, classified retry, or degradation path | `references/external-call-reliability.md` |
-| Read-then-update logic has no concurrency protection and loses updates or creates duplicates | `references/read-then-update-race.md` |
-| Development/test/production endpoints or secrets can be mixed by configuration fallback | `references/environment-config-contamination.md` |
-| A background job relies on process memory and has no durable progress or recovery record | `references/unrecoverable-background-work.md` |
+### Data access and query shape
+
+- **`references/n-plus-one.md`** — Eliminates per-item queries or remote calls inside list mapping. Fixes it with current-page ID collection, one scoped batch read, and in-memory map assembly.
+  *Signals:* a loop or `map` performs one database/API/storage read per item; 1 row and N rows produce N+1 queries.
+- **`references/memory-pagination.md`** — Pushes pagination down to the database with bounded page size and deterministic ordering instead of slicing a full result set in memory.
+  *Signals:* the code loads everything and then uses `slice`, `subList`, offset arithmetic, or equivalent in memory.
+- **`references/missing-batch-assembly.md`** — Fixes the server-side N+1 that remains after several resources are intentionally kept in one endpoint. Introduces a three-phase boundary: primary page query, scoped batch reads per relation, I/O-free assembly.
+  *Signals:* the endpoint cannot be split, yet still queries one ID at a time inside item mapping.
+
+### API boundaries and payload shape
+
+- **`references/eager-detail-loading.md`** — Keeps large, optional, or sensitive fields (full text, file content, snapshots, full config) out of list/card responses and loads them on explicit open via a detail endpoint.
+  *Signals:* a list/card endpoint returns full content, files, or configuration before the user opens detail.
+- **`references/unnecessary-interface-merge.md`** — Splits resources that have different lifecycles, refresh cadences, permissions, or failure modes into independent endpoints instead of forcing one oversized "page" endpoint.
+  *Signals:* cards, stats, selector options, detail, and history are bundled into one response and one slow/failing part blocks everything.
+- **`references/detail-read-for-statistics.md`** — Replaces loading detail rows and counting/grouping in application memory with database-side `count`, `sum`, `exists`, or grouped aggregate queries under the same authorization scope.
+  *Signals:* a statistics, counter, badge, or summary endpoint loads full detail entities or lists to compute small numbers.
+
+### Transactions, concurrency, and external calls
+
+- **`references/long-transaction.md`** — Shrinks transactions to the smallest atomic state transition, moving remote calls, file I/O, and long loops outside the transaction and using status/outbox/async jobs for follow-up work.
+  *Signals:* a transaction includes slow I/O, remote calls, file work, or a long loop and holds locks/connections too long.
+- **`references/idempotency-and-retries.md`** — Prevents duplicate business effects from retries, double-clicks, or webhook redelivery using idempotency keys, business request IDs, unique constraints, and result replay.
+  *Signals:* a retry, webhook, or duplicate request can create the same business effect twice; frontend debounce is treated as protection.
+- **`references/read-then-update-race.md`** — Protects read-then-write invariants against concurrent callers using uniqueness constraints, optimistic versions/compare-and-swap, conditional updates, or short locks.
+  *Signals:* read-then-update logic has no concurrency protection and loses updates, exceeds quotas, or creates duplicates.
+- **`references/external-call-reliability.md`** — Makes remote integrations bounded and predictable with connect/read/total timeouts, error classification, bounded backoff-with-jitter retries, circuit breaking, and explicit degradation or reconciliation.
+  *Signals:* a remote call has no bounded timeout, classified retry, or degradation path, or marks local state successful before confirmation.
+
+### Security, configuration, and error contracts
+
+- **`references/authorization-scope-leak.md`** — Enforces tenant, owner, or project scope at every data read/write query (including batch `IN` queries, caches, and async jobs) rather than trusting an ID list.
+  *Signals:* an ID query or batch operation does not enforce tenant, owner, or authorization scope at the data boundary.
+- **`references/unstable-error-contract.md`** — Replaces raw exception text with a stable error envelope containing a machine-readable code, safe message, HTTP status, and trace ID, mapped centrally by error category.
+  *Signals:* callers depend on raw exception text or internal details because public errors are not stable.
+- **`references/environment-config-contamination.md`** — Isolates dev/test/prod endpoints and credentials, removes unsafe production fallbacks like localhost or dev passwords, fails fast on missing required config, and injects secrets externally.
+  *Signals:* development/test/production endpoints or secrets can be mixed by configuration fallback.
+
+### Ingestion and background work
+
+- **`references/unbounded-batch-ingestion.md`** — Replaces row-by-row inserts or whole-file single transactions with bounded buffers, size/time-window batch flushes, short per-batch transactions, backpressure, and per-batch progress records.
+  *Signals:* a file/import loop writes rows one at a time, holds one transaction for the whole file, or accumulates an unbounded batch.
+- **`references/unrecoverable-background-work.md`** — Persists job status, input identity, attempt count, progress markers, and failure reasons with durable acknowledgment, bounded retries, dead-letter handling, and safe resume.
+  *Signals:* a background job or queue consumer relies on process memory and has no durable progress or recovery record.
 
 If no reference matches, create a new one rather than hiding the new pitfall in an existing reference. Use a short kebab-case English filename so references remain portable across systems; the body may be written in the user's language.
 
@@ -47,6 +74,8 @@ When diagnosing or changing code:
 4. State the root cause, the smallest safe solution, and what must remain independent.
 5. Verify the solution using the reference's checks. Prefer evidence from query logs, request traces, tests, measurements, or rendered behavior over assumptions.
 6. If the incident reveals a new variant, append it to the matching reference only when the root cause and solution are the same. Otherwise create a new reference.
+
+When creating or updating references, keep `README.md` (English) and `README.zh-CN.md` (Chinese) reference lists in sync with this routing guide.
 
 ## Reference format
 
@@ -64,6 +93,8 @@ Every reference should use this structure:
 ## Example
 ## Related pitfalls
 ```
+
+The section `When to split versus batch` may be renamed to match the reference's boundary topic (for example, `When consistency may be relaxed`), as long as it explicitly states the boundary or trade-off that prevents overgeneralization.
 
 Keep examples language-neutral where possible. If a concrete language is needed, label it as an example rather than turning the reference into a language-specific rule.
 
