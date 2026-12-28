@@ -16,6 +16,14 @@ references/
   missing-batch-assembly.md
   detail-read-for-statistics.md
   long-transaction.md
+  idempotency-and-retries.md
+  authorization-scope-leak.md
+  unstable-error-contract.md
+  unbounded-batch-ingestion.md
+  external-call-reliability.md
+  read-then-update-race.md
+  environment-config-contamination.md
+  unrecoverable-background-work.md
 ```
 
 Every reference records the symptom, root cause, wrong pattern, correct solution, boundary conditions, example, and verification approach.

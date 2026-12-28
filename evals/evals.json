@@ -48,6 +48,39 @@
         "提出短事务加异步或可重试工作流",
         "区分可接受的最终一致性和不可牺牲的强一致不变量"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "支付请求因为超时被客户端重试，结果创建了两笔订单。这个坑应该怎么记录和解决？",
+      "expected_output": "匹配幂等与重复请求 reference，要求后端幂等键或业务请求 ID、唯一约束和重复请求结果复用。",
+      "files": [],
+      "expectations": [
+        "匹配 idempotency-and-retries.md",
+        "明确前端防抖不能替代后端幂等",
+        "覆盖并发重复请求和重试验证"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "导入一个很大的文件时，解析循环逐条写数据库，事务一直不提交，最终内存和连接池都被耗尽。应该怎么处理？",
+      "expected_output": "匹配无界批量导入和长事务，建议有界缓冲、分批短事务、背压、持久化进度、失败批次重试和恢复。",
+      "files": [],
+      "expectations": [
+        "匹配 unbounded-batch-ingestion.md 和 long-transaction.md",
+        "明确禁止逐条写库和整文件长事务",
+        "提出有界批次和可恢复失败路径"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "一个批量查询只根据 id in (...) 取数据，没有带租户条件；错误响应还直接返回数据库异常信息。哪些是可靠性坑？",
+      "expected_output": "识别权限/租户范围泄漏和不稳定错误契约，要求数据层带范围过滤并使用稳定、安全的错误 envelope。",
+      "files": [],
+      "expectations": [
+        "匹配 authorization-scope-leak.md 和 unstable-error-contract.md",
+        "明确 ID 集合不是授权边界",
+        "明确错误响应不能暴露数据库和框架内部细节"
+      ]
     }
   ]
 }

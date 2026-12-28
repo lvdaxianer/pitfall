@@ -26,6 +26,14 @@ Read only the references that match the current problem. Use these references as
 | Resources cannot be split, but the implementation still queries one ID at a time | `references/missing-batch-assembly.md` |
 | A statistics/summary endpoint loads detail rows instead of using aggregate queries | `references/detail-read-for-statistics.md` |
 | A transaction includes slow I/O, remote calls, file work, or a long loop and holds locks/connections too long | `references/long-transaction.md` |
+| A retry, webhook, or duplicate request can create the same business effect twice | `references/idempotency-and-retries.md` |
+| An ID query or batch operation does not enforce tenant, owner, or authorization scope at the data boundary | `references/authorization-scope-leak.md` |
+| Callers depend on raw exception text or internal details because public errors are not stable | `references/unstable-error-contract.md` |
+| A file/import loop writes rows one at a time or accumulates an unbounded batch | `references/unbounded-batch-ingestion.md` |
+| A remote call has no bounded timeout, classified retry, or degradation path | `references/external-call-reliability.md` |
+| Read-then-update logic has no concurrency protection and loses updates or creates duplicates | `references/read-then-update-race.md` |
+| Development/test/production endpoints or secrets can be mixed by configuration fallback | `references/environment-config-contamination.md` |
+| A background job relies on process memory and has no durable progress or recovery record | `references/unrecoverable-background-work.md` |
 
 If no reference matches, create a new one rather than hiding the new pitfall in an existing reference. Use a short kebab-case English filename so references remain portable across systems; the body may be written in the user's language.
 
