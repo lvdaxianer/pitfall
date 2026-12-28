@@ -185,9 +185,22 @@ eval scenarios: 7, referenced ref files missing: 0
 
 现在我自己的习惯反过来了：以前 GPT 代码贴过来，看分层顺眼、本地跑两条数据通了就合；现在遇到列表、导入、重试、同步场景，先让挂着坑 skill 的 Agent 报命中了哪几篇坑，按 `Correct solution` 改，再按 `Verification` 要证据。遇到库外的新坑，确认有效后再让它单开一篇记录下来。
 
+### 坑 skill 之外，顺手再安利几个 Skill
+
+坑 skill 只管排“坑”。如果你还想看看我维护的其他 skill，在 lvdaxianer/skills 仓库里可以按角色对号入座：
+
+![更多 Skill 按角色指路](https://cdn.jsdelivr.net/gh/lvdaxianer/pitfall@9ed2ef440fc896ceb089146eef45e8bdb2983d5d/artifacts/pitfall-skill/ex-more-skills.png)
+
+*图 8：左卡摘自 design-to-development 定位与技术栈，右卡摘自 development-workflow 流程与部分被调度 skill。*
+
+- **如果你是设计者或项目经理**：想让设计出的 demo 开发能直接接着用，看 [design-to-development](https://github.com/lvdaxianer/skills/tree/master/design-to-development)。它把文字需求或设计图做成可运行的全栈切片（Vue 3 + TS 前端、Java 21 + Spring Boot 后端），表单、列表、详情、增删改都是真交互，强调能复用到正式开发，不做一次性页面。
+- **如果你是开发**：前端交互规范、后端可靠性规范、worktree 规范都得注意，推荐看 [DEVELOPMENT_WORKFLOW_GUIDE.md](https://github.com/lvdaxianer/skills/blob/master/DEVELOPMENT_WORKFLOW_GUIDE.md)。里面的 development-workflow 把仓库内置 9 个配套 skill（含 worktree 命名、前后端规范）和外部 12 个 skill（superpowers、OpenSpec 等）共 21 个 skill 串进固定任务循环按门禁调度，覆盖分支隔离、TDD、文档、审计到合并。
+
+更多 skill 就不一一展开了，仓库里还有代码审查、日志、DDD、API 文档、部署等各种方向的 skill，直接去 [lvdaxianer/skills](https://github.com/lvdaxianer/skills) 自己逛（公众号读者在 GitHub 搜 lvdaxianer/skills）。
+
 ![先排坑再交付梗图](https://cdn.jsdelivr.net/gh/lvdaxianer/pitfall@337e8d5b48555f872b8056f1055214a1453fce49/artifacts/pitfall-skill/meme-habit.png)
 
-*图 8：能跑只是起点，边界才是验收。*
+*图 9：能跑只是起点，边界才是验收。*
 
 反方意见也得摆在明面上：
 
