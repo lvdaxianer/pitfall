@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1600px; height: 900px; overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; }
+  .cover { position: relative; width: 1600px; height: 900px;
+    background: radial-gradient(1400px 900px at 80% 25%, #16324a 0%, #0d1b2a 48%, #081120 100%);
+    color: #fff; overflow: hidden; }
+  .grid { position: absolute; inset: 0; opacity: .10;
+    background-image: linear-gradient(#4fc3f7 1px, transparent 1px),
+                      linear-gradient(90deg, #4fc3f7 1px, transparent 1px);
+    background-size: 64px 64px; }
+  .glow { position: absolute; width: 800px; height: 800px; border-radius: 50%;
+    right: -140px; top: -220px; background: radial-gradient(circle, rgba(46,230,168,.24) 0%, transparent 65%); }
+
+  .tag { position: absolute; left: 110px; top: 110px; display: flex; align-items: center; gap: 20px; }
+  .tag .pill { padding: 12px 28px; border-radius: 999px; font-size: 30px; letter-spacing: 4px;
+    color: #2ee6a8; border: 2px solid rgba(46,230,168,.55); background: rgba(46,230,168,.08); font-weight: 700; }
+  .tag .sub { font-size: 28px; color: rgba(255,255,255,.6); letter-spacing: 3px; }
+
+  .title { position: absolute; left: 110px; top: 235px; font-size: 104px; font-weight: 800;
+    line-height: 1.28; letter-spacing: 2px; text-shadow: 0 8px 36px rgba(0,0,0,.45); }
+  .title .q { color: #ffd166; }
+  .title .hl { background: linear-gradient(120deg, #2ee6a8, #4fc3f7);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .subtitle { position: absolute; left: 110px; top: 540px; font-size: 38px; color: rgba(255,255,255,.85); letter-spacing: 2px; }
+
+  .points { position: absolute; left: 110px; bottom: 120px; display: flex; gap: 24px; }
+  .pt { font-size: 28px; color: rgba(255,255,255,.9); letter-spacing: 2px;
+    padding: 14px 28px; border-radius: 14px; background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.18); }
+  .pt b { color: #2ee6a8; font-weight: 700; }
+
+  .card20 { position: absolute; right: 95px; top: 265px; width: 350px; padding: 38px 32px;
+    border-radius: 28px; background: rgba(13, 27, 42, .88); border: 3px solid rgba(255, 209, 102, .7);
+    box-shadow: 0 24px 70px rgba(0,0,0,.5); text-align: center; transform: rotate(-4deg); }
+  .card20 .num { font-size: 124px; font-weight: 900; color: #ffd166; line-height: 1; letter-spacing: -2px; }
+  .card20 .unit { font-size: 32px; color: rgba(255,255,255,.78); margin-top: 14px; letter-spacing: 2px; }
+  .card20 .bar { margin: 26px auto 0; height: 14px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .card20 .bar i { display: block; width: 92%; height: 100%; background: linear-gradient(90deg, #2ee6a8, #ffd166, #ff8a65); }
+
+  .brand { position: absolute; right: 110px; bottom: 132px; font-size: 28px; color: rgba(255,255,255,.65);
+    letter-spacing: 2px; display: flex; align-items: center; gap: 12px; }
+  .brand .dot { width: 16px; height: 16px; border-radius: 50%;
+    background: linear-gradient(135deg, #2ee6a8, #4fc3f7); box-shadow: 0 0 16px rgba(46,230,168,.8); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <div class="tag">
+    <div class="pill">AI 工程实战</div>
+    <div class="sub">PITFALL SKILL</div>
+  </div>
+
+  <div class="title">
+    本地秒回，数据一多<br>
+    <span class="hl">列表查询 </span><span class="q">20s</span>
+  </div>
+
+  <div class="subtitle">AI 边写边挖坑？我把坑做成 Skill 让它自己排</div>
+
+  <div class="points">
+    <div class="pt"><b>长事务</b>缩水</div>
+    <div class="pt"><b>接口</b>别乱并</div>
+    <div class="pt"><b>循环</b>禁 I/O</div>
+  </div>
+
+  <div class="card20">
+    <div class="num">20s</div>
+    <div class="unit">单个列表请求耗时</div>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <div class="brand"><div class="dot"></div>github.com/lvdaxianer/pitfall</div>
+</div>
+</body>
+</html>
