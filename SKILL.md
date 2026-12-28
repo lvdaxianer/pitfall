@@ -11,6 +11,8 @@ This skill is a durable notebook of engineering traps. It is not a governance fr
 
 Treat every materially different pitfall as one independent reference. Do not put unrelated pitfalls into one large document. When a problem contains several independent traps, read or create several references and keep their boundaries explicit.
 
+Never call SQL, a repository, HTTP/RPC, or object storage from inside a `for`, `foreach`, `map`, or per-item mapper callback. Collect the IDs first, perform scoped batch reads, and aggregate/assemble the result in memory. Running many single-item calls concurrently is still not batch processing.
+
 ## Routing
 
 Read only the references that match the current problem. Use these references as the initial index:
